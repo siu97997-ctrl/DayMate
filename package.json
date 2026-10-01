@@ -1,11 +1,12 @@
 {
-  "name": "code",
+  "name": "elsewise-web",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "check:data": "node --experimental-strip-types scripts/check-workmates.ts",
     "lint": "eslint .",
     "preview": "vite preview"
   },

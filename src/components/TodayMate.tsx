@@ -210,7 +210,7 @@ export function TodayMate({ onOpenCollection }: TodayMateProps) {
         <p className="scene-copy" />
       </section>
 
-      <section className="mate-card" aria-label="今日班友">
+      <section className="mate-card" aria-label="今日别处生物">
         <div className="mate-stage">
           <div
             className="mate-avatar"
@@ -241,11 +241,11 @@ export function TodayMate({ onOpenCollection }: TodayMateProps) {
             />
           </div>
           {previewMode && (
-            <div className="preview-controls" aria-label="预览班友切换">
+            <div className="preview-controls" aria-label="预览别处生物切换">
               <button
                 className="preview-arrow"
                 type="button"
-                aria-label="上一个班友"
+                aria-label="上一个别处生物"
                 onClick={() => movePreview(-1)}
               >
                 <span aria-hidden="true">‹</span>
@@ -256,7 +256,7 @@ export function TodayMate({ onOpenCollection }: TodayMateProps) {
               <button
                 className="preview-arrow"
                 type="button"
-                aria-label="下一个班友"
+                aria-label="下一个别处生物"
                 onClick={() => movePreview(1)}
               >
                 <span aria-hidden="true">›</span>

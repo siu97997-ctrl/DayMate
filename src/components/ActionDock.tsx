@@ -37,7 +37,7 @@ export function ActionDock({ name, workMode, onSendQuestion }: ActionDockProps) 
   }
 
   return (
-    <div className="action-dock" aria-label="和班友交流">
+    <div className="action-dock" aria-label="和别处生物交流">
       {composerOpen ? (
         <form className="question-composer" onSubmit={handleSubmit}>
           <input

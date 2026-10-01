@@ -44,12 +44,12 @@ export async function askDeepSeek(
   const errorMessage =
     isRecord(payload) && typeof payload.error === 'string'
       ? payload.error
-      : '班友暂时没有接通远程录音室'
+      : '别处生物暂时没有接通远程录音室'
 
   if (!response.ok) throw new Error(errorMessage)
 
   if (!isRecord(payload) || typeof payload.answer !== 'string' || !payload.answer.trim()) {
-    throw new Error('班友返回了空回答')
+    throw new Error('别处生物返回了空回答')
   }
 
   return payload.answer.trim()

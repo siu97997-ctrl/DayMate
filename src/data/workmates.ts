@@ -227,5 +227,5 @@ export const workmates: Workmate[] = [
   },
 ]
 
-// 兼容旧代码：默认导出第一位班友。
+// 兼容旧代码：默认导出第一个角色。
 export const digitalNomad = workmates[0]

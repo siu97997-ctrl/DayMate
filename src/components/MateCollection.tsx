@@ -46,7 +46,7 @@ export function MateCollection({ onBack, previewMode = false }: MateCollectionPr
   return (
     <main className="screen collection-screen">
       <header className="topbar collection-topbar">
-        <button className="collection-back" type="button" aria-label="返回今日班友" onClick={onBack}>
+        <button className="collection-back" type="button" aria-label="返回今日别处生物" onClick={onBack}>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M3 10.7 12 3l9 7.7v8.1a1.2 1.2 0 0 1-1.2 1.2h-5.1v-6.1H9.3V20H4.2A1.2 1.2 0 0 1 3 18.8z" />
           </svg>
@@ -90,7 +90,7 @@ export function MateCollection({ onBack, previewMode = false }: MateCollectionPr
                     </button>
                   ))
                 ) : (
-                  <p className="collection-hint">打开今日页，遇见的班友会自动出现在这里。</p>
+                  <p className="collection-hint">打开今日页，遇见的别处生物会自动出现在这里。</p>
                 )}
               </div>
             ))}
