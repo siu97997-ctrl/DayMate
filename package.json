@@ -6,6 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "desktop:build": "vite build --config desktop/vite.config.ts",
+    "desktop:start": "npm run desktop:build && node desktop/start-dev.mjs",
+    "desktop:make:win": "npm run desktop:build && node node_modules/electron/install.js && electron-builder --config desktop/electron-builder.json --win --x64 --publish never",
+    "desktop:make:win:online": "npm run desktop:build && node node_modules/electron/install.js && node desktop/release-online.mjs",
+    "cloudbase:build": "node scripts/build-cloudbase-chat.mjs",
     "check:data": "node --experimental-strip-types scripts/check-workmates.ts",
     "lint": "eslint .",
     "preview": "vite preview"
@@ -20,6 +25,8 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.1.0",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0",
     "eslint": "^10.9.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.4",

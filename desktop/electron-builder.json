@@ -1,0 +1,34 @@
+{
+  "appId": "com.elsewise.desktop",
+  "productName": "Elsewise",
+  "extraMetadata": {
+    "name": "elsewise-desktop",
+    "productName": "Elsewise",
+    "version": "0.1.0-beta.1",
+    "description": "Elsewise 桌面宠物试玩版",
+    "main": "desktop/main.mjs"
+  },
+  "directories": {
+    "output": "release-desktop"
+  },
+  "electronDist": "node_modules/electron/dist",
+  "asar": true,
+  "npmRebuild": false,
+  "files": [
+    "desktop/main.mjs",
+    "desktop/preload.cjs",
+    "dist-desktop/**/*",
+    "public/characters/maimai.png",
+    "!node_modules/**/*"
+  ],
+  "win": {
+    "target": "nsis",
+    "artifactName": "Elsewise-Setup-${version}-win-${arch}.${ext}",
+    "signAndEditExecutable": false
+  },
+  "nsis": {
+    "perMachine": false,
+    "createDesktopShortcut": false,
+    "createStartMenuShortcut": true
+  }
+}

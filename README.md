@@ -71,6 +71,58 @@ npm run preview
 
 路演预览模式：在开发地址后加 `?preview=1`，例如 `http://localhost:5173/?preview=1`。
 
+## 桌宠开发预览
+
+在项目目录运行 `npm ci`，然后运行 `npm run desktop:start`。首次启动可能需要联网下载 Electron 运行时。
+
+麦麦出现在屏幕右下角。鼠标悬停时显示名字和职业。用鼠标左键按住角色即可拖动，右键点击角色后可选择「隐藏」。在 Windows 任务栏右侧的系统托盘找到 Elsewise 图标，单击切换显示状态，或右键选择显示、隐藏和退出。图标也可能在 `^` 展开的区域内。
+
+场景按电脑本地时间变化。短点麦麦查看当前活动的台词，右键可以切换「始终置顶」。拖动和调整置顶后，偏好会保存在本机。
+
+短点麦麦后，点击下方的「你想了解麦麦什么？」并在原位输入。按 Enter 或点「发送」，在角色头顶读到回复。按 Esc 收起输入。当前活动和已有职业问答在本机回答。配置好在线服务后，其它问题会发送给 Elsewise 服务端和 DeepSeek。
+
+开发验收时，右键麦麦并选择「时间预览」，可直接切换到任一活动时段并查看场景和台词。预览固定在该时段的开始时间，直到选择其他时段或「恢复真实时间」。
+
+要验证跨时段自动切换，先从托盘退出正在运行的桌宠，再运行 `npm run desktop:start -- --pet-time=15:59:40`。模拟时间从 15:59:40 正常向前走，20 秒后进入剪辑。可从右键菜单恢复真实时间。
+
+开发进度、下一项任务和验收条件见 [桌宠首版 PRD](docs/desktop-mvp.md)。
+
+### 本地联调桌宠 AI
+
+在 `.env.local` 配置以下服务端环境变量。
+
+```dotenv
+ELSEWISE_DESKTOP_AI=1
+DEEPSEEK_API_KEY=在此填写你的开发密钥
+```
+
+运行 `npm run desktop:start`。命令会在本机启动问答服务，并在桌宠退出时关闭服务。要用已有问答服务，可在启动前设置 `ELSEWISE_CHAT_ENDPOINT` 为完整的问答地址。密钥只由提供 `/api/chat` 的服务端读取。
+
+Windows 线上试玩版需要公开的桌宠问答 HTTPS 地址，服务端需启用 AI 和共享每日额度。安装包支持 `/api/desktop-chat` 与 `/api/chat`。`.vercelignore` 会排除本地 `.env` 文件和桌面打包产物。
+
+部署准备好后，在 Windows x64 上用 PowerShell 构建。
+
+```powershell
+$env:ELSEWISE_CHAT_ENDPOINT = 'https://替换为实际域名/api/desktop-chat'
+npm run desktop:make:win:online
+```
+
+命令会先提交一个开放问答，确认无需登录即可从线上接口收到 DeepSeek 回复。通过后生成 `release-desktop/Elsewise-Setup-0.1.0-beta.3-win-x64.exe`。安装包只保存公开 HTTPS 地址。
+
+### 用 CloudBase 部署桌宠问答
+
+在 Windows 上用 `npm run cloudbase:build` 生成入口文件，再将 `dist-cloudbase/index.js` 和 `dist-cloudbase/package.json` 压缩到 ZIP 根目录。部署包只包含桌宠问答代码。
+
+1. 在 CloudBase 的「PostgreSQL → SQL 编辑器」里执行 [`cloudbase/desktop-ai-quota.sql`](cloudbase/desktop-ai-quota.sql)。额度表和扣减函数只授予后端服务角色。
+2. 使用普通云函数 `elsewise-desktop-chat`，运行环境为 Node.js 20.19 或更新版本，入口为 `index.main`。在「函数配置 → API Key 设置」为该函数注入环境的后端 API Key，变量名为 `CLOUDBASE_APIKEY`。设置 `ELSEWISE_DESKTOP_AI=1`、`DEEPSEEK_API_KEY` 与 `ELSEWISE_DESKTOP_AI_DAILY_LIMIT=50`，然后上传并部署新的 ZIP。
+3. 在 HTTP 网关将 `/api/desktop-chat` 指向此函数。用真实测试问题验证 `source: deepseek` 和 `dailyQuota: true`，再构建 `beta.3` 安装包。
+
+每日额度默认 50 次，按北京时间零点重置。发起模型调用前扣减一次，包括模型返回错误的调用。固定问答直接返回，数据库调用失败时暂停模型调用。`ELSEWISE_DESKTOP_AI_DAILY_LIMIT=0` 会暂停模型问答，调回正数后继续使用当日额度。黑客松上海环境的 `/api/chat` 由 `elsewise-chat` 提供，桌宠测试请求在该旧地址会收到 HTTP 400。联调用默认 HTTPS 域名，公开发布使用稳定的自定义域名。
+
+### 构建 Windows 试玩安装包
+
+在 Windows x64 开发机上运行 `npm ci` 和 `npm run desktop:make:win`。首次构建需要下载打包工具。安装程序生成在 `release-desktop/`，文件名为 `Elsewise-Setup-<版本>-win-x64.exe`。可把安装程序和 [试玩说明](docs/desktop-windows-trial.md) 一起发给测试者。
+
 ## 项目结构
 
 ```text
@@ -107,7 +159,9 @@ public/
 npm run build
 ```
 
-首发使用 Vercel 部署整个仓库：Vite 构建前端，`api/chat.ts` 作为同源 Serverless Function 提供 `/api/chat`。服务端配置：
+黑客松现场使用了腾讯云开发 CloudBase 的[体验链接](https://dreamcore-tarot-d5fv5qk40c38b7f7-1466810715.tcloudbaseapp.com/)。产品负责人已确认该链接仍能打开 Elsewise 展示页，并在控制台找到上海环境 `dreamcore-tarot-d5fv5qk40c38b7f7`。
+
+仓库也记录了 Vercel 网页部署。该方式由 Vite 构建前端，`api/chat.ts` 作为同源 Serverless Function 提供 `/api/chat`。服务端配置：
 
 ```text
 DEEPSEEK_API_KEY=你的服务端密钥
@@ -126,6 +180,6 @@ DEEPSEEK_API_KEY=你的服务端密钥
 
 ## 隐私与当前限制
 
-项目不需要登录。每日别处生物和图鉴收藏默认只保存在当前浏览器，不会自动跨设备同步。DeepSeek 密钥只保存在 Vercel 服务端环境变量中。
+项目不需要登录。每日别处生物和图鉴收藏默认只保存在当前浏览器，不会自动跨设备同步。DeepSeek 密钥只配置在提供问答接口的服务端。
 
 `docs/brief.md` 记录的是早期 M1.1 范围，README 以当前代码实现为准。

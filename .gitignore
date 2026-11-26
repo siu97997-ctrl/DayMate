@@ -10,6 +10,10 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+dist-desktop
+dist-cloudbase
+release-desktop
+.vercel
 *.local
 
 # Editor directories and files

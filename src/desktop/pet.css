@@ -1,0 +1,117 @@
+:root {
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: #473a30;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.pet {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  width: 168px;
+  height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: 36px;
+  margin: 0 auto;
+}
+
+.pet-card {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 169px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 5px 8px 7px;
+  border: 1px solid #dbcebc;
+  border-radius: 12px;
+  background: #f9f4e9;
+  font-size: 13px;
+}
+
+.pet-card p {
+  margin: 3px 0 0;
+  color: #66554a;
+  font-size: 11px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+
+.pet-image {
+  width: 133px;
+  height: 133px;
+  object-fit: contain;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pet-image:active {
+  cursor: grabbing;
+}
+
+.pet-chat-prompt {
+  position: absolute;
+  bottom: 4px;
+  padding: 6px 12px;
+  border: 1px solid #dbcebc;
+  border-radius: 999px;
+  background: #f9f4e9;
+  color: #473a30;
+  font: 12px/16px 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  cursor: pointer;
+}
+
+.pet-chat-prompt:hover {
+  background: #f2e5ce;
+}
+
+.pet-answer {
+  max-height: calc(100vh - 173px);
+  overflow-y: auto;
+  user-select: text;
+}
+
+.pet-chat-input {
+  position: absolute;
+  bottom: 4px;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  padding: 3px 4px 3px 8px;
+  border: 1px solid #dbcebc;
+  border-radius: 999px;
+  background: #f9f4e9;
+}
+
+.pet-chat-input:focus-within { border-color: #9a7959; }
+
+.pet-chat-input input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  user-select: text;
+}
+
+.pet-chat-input button {
+  border: 0;
+  border-radius: 999px;
+  padding: 3px 7px;
+  background: #e9decc;
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pet-chat-input button:disabled { opacity: 0.5; cursor: default; }
